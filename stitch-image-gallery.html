@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FITELLE — Temporary Stitch Image Gallery (16 Original URLs)</title>
+  <style>
+    :root {
+      --ivory: #f8f6f2;
+      --stone: #f2f0ec;
+      --white: #ffffff;
+      --ink: #111111;
+      --charcoal: #222222;
+      --muted: #5e5e5c;
+      --line: #e4e2de;
+      --sand: #c8b8a5;
+      --ok-bg: #e6f0ea;
+      --ok-fg: #1b3826;
+      --err-bg: #ffedea;
+      --err-fg: #93000a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stat-pill {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--stone);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+    }
+    .badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-color: #b7d7c2;
+    }
+    .badge.err {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      border-color: #f4c2bc;
+    }
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .index {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .filename {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--charcoal);
+    }
+    .meta strong {
+      color: var(--ink);
+    }
+    .actions {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .open-link {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .open-link:hover {
+      background: var(--charcoal);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>FITELLE — Stitch Image Gallery</h1>
+        <p class="subtitle">Temporary verification gallery for all 16 original Google-hosted URLs from <code>stitch_fitelle_e_commerce_ui_ux_platform.zip</code>. Open in Chrome while signed into your Google account.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-pill">Total: 16</div>
+        <div class="stat-pill" id="loaded-count">Loaded: 0</div>
+        <div class="stat-pill" id="failed-count">Failed: 0</div>
+      </div>
+    </header>
+
+    <main id="gallery" class="grid"></main>
+  </div>
+
+  <script>
+    const IMAGES = [
+      {
+        id: 1,
+        filename: "hero-home",
+        targetPage: "Home (/) — Hero Banner",
+        screen: "1._home",
+        alt: "Confident Indian working woman wearing tailored charcoal formal trousers and ivory silk office shirt",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrCo8wGO7aSNQQHENjFis62n7snIaz1dTgtADeiYLNwTdo2jrsnPxv5st59xVubyVUDLcRcr0H2BSG-1RoXUGqLX6EXT3Rfu9sFyZ2x7K7DkJ8Nl4omw6QAQNWmYatt-T4UMyT73skDg0gTrC1BSKyq2Jz2sZkguYaejuWPpMAJ2S0yGKtlAhlzTpWk7tYQlMpxSLrLtd9Wo4GQ_hvItyuaW2yrTbxkz8KTnj1dYRXB1ozOrh_zyuBM"
+      },
+      {
+        id: 2,
+        filename: "category-formal-trousers",
+        targetPage: "Home (/) — Category Tile: Formal Trousers",
+        screen: "1._home",
+        alt: "Formal Trousers",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrCKr2SAPVJVvVOAI01yuayllOLLyk8ImykDVZQzZpLlB8ISWUE3SH03Cl3J4KyhchqXA8-2EjSn8zXHHBTSexgeQ0WO_kPeLyvbyiUcCgn0o8Ol321Gso5aX6Hc0CN4IbVCxE1N_Sf8qPjII05WAqwEkTUK7Nbj3pXJsXI0fW0fdY9il6N_6KV-xFWUHWRWuATCritLIRpl787tI-MLW2TIjGXrvZsnlFTpXrKnNhtYXUaM1SVu"
+      },
+      {
+        id: 3,
+        filename: "category-office-shirts",
+        targetPage: "Home (/) — Category Tile: Office Shirts",
+        screen: "1._home",
+        alt: "Office Shirts",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrCpYgnOW59J7tZ3MtJR2VKCZ8bGUXu82Ysi_WtBQYa8On-f75zMAaLk-tGyvt0ZvsK22kukYswyoXY2YtRzlIsq0i-tIr4TbSJYIaNL9T8G8ZAKaWe4krqbqMPOY4ubA_IUUJpP825sL265_sWR-5rFp2TrYT8RM1Jc1mP__CkLzTts1UZsY3OF-omaC7dImYc2iApVMtIAyVX02ivNSxhlBZl2SsnW7YngEWF3__YQGg6j9w"
+      },
+      {
+        id: 4,
+        filename: "category-blazers / charcoal-tailored-blazer",
+        targetPage: "Home (/) Category Tile: Blazers; Shop (/shop) & Product (/products/charcoal-tailored-blazer)",
+        screen: "1._home, 2._shop_product_listing",
+        alt: "Blazers / Charcoal Tailored Blazer",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrDMg6DkOcxLaeZsb2KMzkYkC14-WJCCDW4HeUMgJpRw106Xrj30Ze_AQiqSC1LNsJ5SQLn5A8huEe_qBhuxZu7gVaJi3nKa1oM3RmodgAq7VnQai88SpScozgLlJIaEciMFhEcKI4DSwMtUQkJCWJCtDjdOL1CpZly12dieNkGOejgKw_RAtjwFh2IQj56qrKgOCnbejIISizo5SmUEWRIVSIgZNAcFppPrvJBFO872D2trgW0"
+      },
+      {
+        id: 5,
+        filename: "category-professional-wear / executive-taupe-suit-set",
+        targetPage: "Home (/) Category Tile: Professional Wear; Shop (/shop) & Product (/products/executive-taupe-suit-set)",
+        screen: "1._home, 2._shop_product_listing",
+        alt: "Professional Wear / Executive Taupe Suit Set",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrBFXFKf-TAqXlqKoqJthsFSsMPNI7vc-lV7aUukxgIe0laWefqUkpGdaM6ch0CaoO1J-qwsmIFLcKPI7OvYpN2QfZRii60ejK03cSDBtdPkcLvbpySyDYcy3AdBps8xFQADACwr_bbrxYO-wv6RiOIEhfoC88wl1IhlzFwEI0rCOlyCUTn7OQg7gpq_EcX_gUs4Peg6d_gL2Tn28wR7Zjw8Nr0oxg-5drVg2OthK8JdWb-iigyD"
+      },
+      {
+        id: 6,
+        filename: "atelier-pleated-trouser-front",
+        targetPage: "Home (/), Shop (/shop), Product (/products/atelier-pleated-trouser), Bag (/bag), Checkout (/checkout), Wishlist (/wishlist)",
+        screen: "1._home, 2._shop_product_listing, 3._product_details, 7._shopping_bag, 8._checkout_confirmation",
+        alt: "The Atelier Pleated Trouser (Front view)",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrD-w0g0VhZt1mNSpANCimKGFYCPcBUgJKQXWXxjYYDtAxZstUd_VnxLxzOs8ssQlQz8IagUDfU5aQuXY5XD6EMuodQOHKPFnfm6E1kNn9gDPLCBDYTSrGZG4W3iUq6fTlinLbGBjh-gFcBAyvyOA_iUHhBRkFCP6uhuNiwd49XMvBpVChzkjFQRLCoy_pZZNKZKwc_hH-eJzKD-Z70dhsIiCi9O7HyxLbo6qiozlF0884srfiMwYSTCP6E1udiVHQ"
+      },
+      {
+        id: 7,
+        filename: "atelier-pleated-trouser-back",
+        targetPage: "Product Details (/products/atelier-pleated-trouser) — Thumbnail 2: Back view",
+        screen: "3._product_details",
+        alt: "Back view",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrDvZn9-t9xcpAirwUIoTyo_24hJOT5GfE3nFhomJkegNeu4et1ZQEYGSuMd9ctzBBQNV8Y0YFqL3xfNlHp9UZfFUD4w9wQCaFI_7SjgidqL28ChVyOfcSq6eolAopUlGQsvxkIwEoG4H60t1H_l1aOJE5e531I37yrmG-TbzR-LVY__3Co-iEaB6gslMXDLnzjsg7OV_hPY3fxqSlMrqg7oVgyGsCaKAKTmNmTN27VIrJBKYF6wKD03LOc"
+      },
+      {
+        id: 8,
+        filename: "atelier-pleated-trouser-detail",
+        targetPage: "Product Details (/products/atelier-pleated-trouser) — Thumbnail 3: Close-up fabric detail",
+        screen: "3._product_details",
+        alt: "Close-up fabric detail",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrCRwARh2bqh1dEon_s0ZiuWk-zf6U3D84GJ02kLo501-LbZGM0qx90mAAslvncPD4xjQTVxqCpaVJlA1gvFGEKpW5YwlSPqBZeKmmjrEaMtRNTS22feXH2ywblTEzmaNV7X1tg84trTxelXK_YjDNvUkMhLp-9ZN-COuIEXaqI4MUdFEWZlTnpcXi_B4_bPE_auz_4qOLzS5nOJ5aJtJQ9rR_jLEQ8-8NwcztvIjBRA1LYImzQuUGtEEC75WQ"
+      },
+      {
+        id: 9,
+        filename: "sand-cigarette-ankle-trouser",
+        targetPage: "Home (/), Shop (/shop), Product (/products/sand-cigarette-ankle-trouser), Atelier Pleated Warm Sand thumb, Wishlist (/wishlist)",
+        screen: "1._home, 2._shop_product_listing, 3._product_details, 9._my_account",
+        alt: "Sand Cigarette Ankle Trouser / Warm Sand colorway",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrBQkd9tGYKRUcOXAmYoz7daHHLE7yGe11ZZ8jVBfPQwgMgVpwKHnVqrHY9oppocmfawJeYhRcrtGa2zfQVF4VKz9au2AxjUChgsodepHYbl0TBX3hMY9lUjQTi6aUjewxB25aeqGCnNFBYtQmcMYIqWzaL04hLNklBIIEMlfM6y4ax5Xr1Fh5L44rxPnGvBevZX1LDHOMwI7aaMgYXwdYvDeo4v73pf-FCS5L9mqKzvccShPXsJr-bSDPrp"
+      },
+      {
+        id: 10,
+        filename: "ivory-poplin-office-shirt",
+        targetPage: "Home (/), Shop (/shop), Product (/products/ivory-poplin-office-shirt), Bag (/bag), Checkout (/checkout), Wishlist (/wishlist)",
+        screen: "1._home, 2._shop_product_listing, 3._product_details, 7._shopping_bag, 8._checkout_confirmation",
+        alt: "Ivory Poplin Office Shirt",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrChuY7rTmOgrnpcJOt67seWaVDbNP7M5rS2aiWj7rc45oGFR9s-aKETGQXxDwqbqEKblhEF5_Bcq9SwzfMZUxVWbS_cSZ7ts881eu2bUKg-wyLlnjL0JsswEV3r5eK6ymQ1tzsGYfsSOiBV1-kve5Ge3JZcy7XvTyYUrSYRps-ugqVzpyCTh7YQwEhdhIL9qps4McQD6emb6WJR00p1DOtHOxaAqMjX2hI594uoDfOcg29EOTFKIIc0-sE"
+      },
+      {
+        id: 11,
+        filename: "structured-espresso-blazer",
+        targetPage: "Home (/), Shop (/shop), Product (/products/structured-espresso-blazer), Wishlist (/wishlist)",
+        screen: "1._home, 2._shop_product_listing, 3._product_details, 9._my_account",
+        alt: "Structured Espresso Blazer",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrB_sMmUCIx-VkLbobBV2pJ8Q5lcSSXLUmu5roi2a2KWFjxwpiWsB2z3iZSGDUbA-WeVHPj2wuXMIUoTsUadiKCGyVDnDCLk-ioozswnGPoijg5Br-32nCfokZpHFGSXv9d6SdYZ8RNYTY4OayA_qf6CLIRK9V-AMGQtKpDtTv-KC6-4fTTecJUNNbfer_725DbqgIQnnKd-jMDizUbwWUY_kZoixagl93GO7-XBC9xycP7MPYmhISh16txBPYI"
+      },
+      {
+        id: 12,
+        filename: "ink-wide-leg-trouser",
+        targetPage: "Shop (/shop), Product (/products/ink-wide-leg-trouser), Wishlist (/wishlist)",
+        screen: "2._shop_product_listing",
+        alt: "Ink Wide-Leg Trouser",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrDdhWPCnJ07QuqU1qr7RLT3iB72y1CS1LuA6b7U9uNzkuVkxKPQlsbxeDlNSqBt_bEH-7TVqyKjfRW2w2E8tUR0uA0AE_AeIi9wmTVE-M0CVCC0e_aqjJpkQH39NQJIsj9v_jKwHsYuY3IYgX9G2_qcsVSRkXl5YjpznJQjjdhzreMMjF8-6Cjup5GYHrNg-t2sSMakyv-e0FQtMnCTczVEl5cEZ4sAJtt5U7Za20mFLCk17NshnEzdfcP8"
+      },
+      {
+        id: 13,
+        filename: "warm-sand-silk-blouse",
+        targetPage: "Shop (/shop), Product (/products/warm-sand-silk-blouse), Wishlist (/wishlist)",
+        screen: "2._shop_product_listing",
+        alt: "Warm Sand Silk Blouse / Shirt",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrACfcOGp8vRJqY33rf7Y4PE6rP2XgFz511n_5xkkHLGYlEfSceI2C6Ytjl_eouRKbTMZBbUkQYH-f6BbR9vNi17dthnjXZoZin8Is_QeLJBDsbtCLcWvcY2hiE3q_uecrjXY9Zf9qrBWEaPElx69-ETg-jUZHz8_87qdnUl7O5H5OT-mMIFkgb8NWIbkkKSB7q_TGKu4uRROnqFs5AKPy-MhKp9a18dP8sfR9Wc6bvkApPrrAKQOzwNipc"
+      },
+      {
+        id: 14,
+        filename: "about-atelier",
+        targetPage: "Home (/) Brand Story & About Us (/about)",
+        screen: "1._home, 10._about_us",
+        alt: "FITELLE tailoring atelier table with fabric swatches and measuring tape",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrDzflTxuZfpDtP2FNhX07-gO8hyqDjiMI9G_huDbWZncrKDiosC_BNtkkNM5cSBezxVgg06UWVttPHlcg7vKSX-EzlO14wihyggV2DE9qLuHXDppjANoPVIGGnEc5AtSRaYGgw16hoqhMjbZULmw7pfI8lpuLRMOY4ZRGXdLeHIQdoUAAW-668hAHwDBUDJWY3NkSpVANQA1M4trAp3N78921agSL6gnyJ1KaeScnKG8iIkqaFSSrV2Xw"
+      },
+      {
+        id: 15,
+        filename: "measurement-guide",
+        targetPage: "Custom Fit (/smart-fit) & Measurement Guide (/measurement-guide)",
+        screen: "4._smart_fit_profile, 5._measurement_guide",
+        alt: "Body measurement placement guide / FITELLE measurement guide illustration",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrB1dMQRMLtE1EMDqiTlkeB7Wap7ihrKAPQ48EQmtwOQ7zvrrGCrC7knfsNdSXouprdMldtne1ez3WCOvIrJhR8O6kV07u9GDKfBJrNUYAkVW0uzfRG2yYd2AdrMezQHGfbJY5BxD71ma7Nsh-k8uEnFfiwehC5ZkGY5tK6hBw1j5Z0ZTdUzWR-Q0V5LqAHavkBLBtjuDlZHNPjtJk-gNmDUX0vDMl_BJ6rZhH6lY3ifm2fLBV-Yzbu6uRSfJTf4sg"
+      },
+      {
+        id: 16,
+        filename: "auth-executive",
+        targetPage: "Auth (/auth), Login (/login), Register (/register)",
+        screen: "6._login_register",
+        alt: "Indian woman executive adjusting tailored blazer cuff",
+        url: "https://lh3.googleusercontent.com/aida/ALJJyrCRqutecW8OEws2ZMFH8dyYyBwd9q0z42zpPI65ENhqzE9YcbfZa7MOrlRnFxdjIYmXniXwy2bypgIlYtLaZ2pQhfPvqLMP9Ayoc-G8BlCNel4wdvj3jllxikoHOi9manIA4LOOFt36OCg3WZdRNy6SF7M5oPbMIFKvYsbjGqZZhPT3VMuHjKwhfrjZjmJMIwCZG572HnhRfvwJqjY3834GdZ8Jkju_MZEfL0G44I5D_9q84cSwevJI"
+      }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const loadedCountEl = document.getElementById("loaded-count");
+    const failedCountEl = document.getElementById("failed-count");
+    let loaded = 0;
+    let failed = 0;
+
+    function updateCounts() {
+      loadedCountEl.textContent = "Loaded: " + loaded;
+      failedCountEl.textContent = "Failed: " + failed;
+    }
+
+    IMAGES.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const media = document.createElement("div");
+      media.className = "media";
+
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "Loading…";
+
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = item.alt;
+      img.loading = "eager";
+      img.onload = () => {
+        loaded += 1;
+        badge.className = "badge ok";
+        badge.textContent = "Loaded (" + img.naturalWidth + "×" + img.naturalHeight + ")";
+        updateCounts();
+      };
+      img.onerror = () => {
+        failed += 1;
+        badge.className = "badge err";
+        badge.textContent = "Failed / Auth Required";
+        updateCounts();
+      };
+
+      media.appendChild(img);
+      media.appendChild(badge);
+
+      const body = document.createElement("div");
+      body.className = "body";
+      body.innerHTML = `
+        <span class="index">Image #${item.id} • ${item.screen}</span>
+        <p class="filename">${item.filename}</p>
+        <p class="meta"><strong>Target Page:</strong> ${item.targetPage}</p>
+        <p class="meta"><strong>Alt:</strong> ${item.alt}</p>
+      `;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const link = document.createElement("a");
+      link.className = "open-link";
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open Original URL in New Tab";
+      actions.appendChild(link);
+
+      body.appendChild(actions);
+      card.appendChild(media);
+      card.appendChild(body);
+      gallery.appendChild(card);
+    });
+  </script>
+</body>
+</html>

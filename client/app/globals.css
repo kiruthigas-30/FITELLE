@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    font-variation-settings: "opsz" 12, "wdth" 100;
+  }
+}
+
+@layer components {
+  /* Placeholder used wherever an original Figma asset has not been uploaded yet. */
+  .asset-placeholder {
+    @apply flex items-center justify-center bg-stone text-muted text-xs tracking-wide text-center p-4 border border-dashed border-sand;
+  }
+}
